@@ -1,15 +1,10 @@
 /*
   DADOS DO PORTFÓLIO — edite só este arquivo para atualizar o site.
 
-  Status possíveis (projetos e módulos):
-    "concluido"        -> 3 barras cheias
-    "desenvolvimento"  -> 2 barras
-    "prototipo"        -> 2 barras
-    "planejado"        -> 0 barras
-
-  Para adicionar um projeto novo: copie o bloco do NetConfig Pro dentro de
-  "projetos", troque os textos e salve. O carrossel é criado sozinho.
-  Campos vazios ("") ficam escondidos no site.
+  Status: "concluido" | "desenvolvimento" | "piloto" | "prototipo" | "planejado"
+  Para um projeto novo: copie um bloco de "projetos", troque o "id" (sem espaços
+  nem acentos) e os textos. Campos vazios ("") ou listas vazias ficam escondidos.
+  Repositório privado: deixe "link" vazio (o link daria erro 404 para visitantes).
 */
 window.PORTFOLIO = {
   atualizado: "nov/2026",
@@ -17,18 +12,14 @@ window.PORTFOLIO = {
   perfil: {
     nome: "Arthur Saraiva",
     nomeCompleto: "Arthur Saraiva de Souza",
-    headline: [
-      "IT Support",
-      "Infrastructure & Networking",
-      "Information Security",
-      "Network Technician",
-      "Software Engineering Student"
-    ],
+    iniciais: "AS",
+    titulo: ["Infraestrutura,", "Redes e", "Segurança"],   // a última linha ganha destaque
     cidade: "Fortaleza, CE",
+    frase: "Cuido de rede, identidade e firewall no dia a dia e construo ferramentas que deixam a infraestrutura mais segura.",
     sobre: [
-      "Trabalho com infraestrutura e segurança no dia a dia: suporte N1/N2, Active Directory e Google Workspace, rede UniFi e monitoramento de firewall Sophos. Quando uma tarefa se repete, escrevo um script em PowerShell, Python ou Batch para ela.",
+      "Trabalho com infraestrutura e segurança: suporte N1/N2, Active Directory e Google Workspace, rede UniFi e monitoramento de firewall Sophos. Quando uma tarefa se repete, escrevo um script para ela.",
       "Sou técnico em Redes de Computadores pelo SESI SENAI (1.200 h) e curso Engenharia de Software na UniAteneu. Meu foco é segurança da informação, com base sólida em redes.",
-      "Fora do trabalho, desenvolvo o NetConfig Pro, uma ferramenta que gera a configuração de equipamentos de rede já com validações de segurança."
+      "Fora do trabalho, construo ferramentas próprias: um gerador de configuração de rede com nota de hardening, uma plataforma de auditoria de e-mail e um diagnóstico de Windows que não muda nada sem confirmação."
     ]
   },
 
@@ -36,8 +27,163 @@ window.PORTFOLIO = {
     email: "arthursaraiva.cybersec@gmail.com",
     linkedin: "https://www.linkedin.com/in/arthur-saraiva-de-souza-4b6a0b280",
     github: "https://github.com/ArthurCoding",
-    curriculoPdf: ""   // ex.: "curriculo-arthur-saraiva.pdf" — vazio = botão escondido
+    curriculoPdf: "curriculo-arthur-saraiva.pdf"
   },
+
+  // Faixa de áreas logo abaixo do topo
+  areas: {
+    chamada: "Infraestrutura com viés de segurança",
+    itens: [
+      { nome: "Redes", itens: ["TCP/IP", "VLAN", "UniFi", "VPN", "DNS", "DHCP"] },
+      { nome: "Segurança", itens: ["Sophos Firewall", "EDR/XDR", "Hardening", "SPF/DMARC", "PingCastle"] },
+      { nome: "Identidade", itens: ["Active Directory", "Group Policy", "Entra ID", "Google Workspace"] },
+      { nome: "Automação", itens: ["Python", "PowerShell", "Batch", "SQL", "Git"] }
+    ]
+  },
+
+  projetos: [
+    {
+      id: "netconfig-pro",
+      nome: "NetConfig Pro",
+      area: "Redes · Segurança",
+      status: "desenvolvimento",
+      resumo: "Plataforma web que valida a topologia e gera a configuração de equipamentos de seis fabricantes, com nota de hardening.",
+      sobre: "Infraestrutura como código para redes. Você desenha a topologia, o sistema confere os erros e gera a configuração de cada fabricante. Nada é aplicado direto no equipamento: o resultado é revisado por uma pessoa antes.",
+      capa: ["app/drivers/", "  mikrotik_routeros7", "  vyos", "  cisco_iosxe", "  fortios", "  panos", "  sophos_sfos"],
+      destaques: [
+        "Geradores para MikroTik RouterOS 7, VyOS, Cisco IOS XE, FortiOS, PAN-OS e Sophos SFOS",
+        "Score de hardening por fabricante e relatório exportável do Auditor de Infraestrutura",
+        "Isolamento entre VLANs gerado como regra de firewall; ACL da Cisco conferida no Batfish",
+        "Topologias salvas com histórico e comparação; VLAN arrastada direto para a porta no diagrama",
+        "Monitoramento de equipamentos por TCP a cada minuto, com histórico de falhas",
+        "Script VyOS testado em VM e script MikroTik importado com sucesso no CHR"
+      ],
+      seguranca: [
+        "Login com MFA, trilha de auditoria e limite de requisições",
+        "Banco com usuário de mínimo privilégio, sem permissão para alterar a estrutura",
+        "152 testes automáticos rodando no GitHub Actions a cada envio"
+      ],
+      stack: ["Python", "FastAPI", "PostgreSQL", "PgBouncer", "Docker", "nginx (TLS)", "JavaScript", "pytest", "GitHub Actions", "Batfish"],
+      link: "",
+      nota: "Repositório privado."
+    },
+    {
+      id: "contraprova",
+      nome: "Contraprova",
+      area: "Segurança",
+      status: "desenvolvimento",
+      resumo: "Auditoria de e-mail e defesa: inventário de domínios, checagem de SPF e DMARC e achados acompanhados com evidência.",
+      sobre: "Começou com uma pesquisa de oito projetos de segurança open source. O núcleo local em Python e SQLite já cadastra ativos, importa auditorias do checkdmarc e acompanha cada achado até uma decisão registrada.",
+      capa: ["$ python -m platform_core report", "", "$ python -m platform_core \\", "    set-status 1 investigating \\", "    --reason 'Triagem iniciada'"],
+      destaques: [
+        "Inventário de ativos com responsável e criticidade",
+        "Importação de auditorias de SPF e DMARC feitas com o checkdmarc",
+        "Histórico das últimas coletas por domínio, com a evidência em JSON e o hash SHA-256",
+        "Triagem com status e motivo registrado; um reteste inválido reabre o achado",
+        "Console web local para operar o inventário e as auditorias"
+      ],
+      seguranca: [
+        "Importação em uma transação só; resultado mais antigo que a última coleta é recusado",
+        "O que ainda não é avaliado fica escrito: política DMARC, alinhamento e DKIM vêm depois"
+      ],
+      stack: ["Python", "SQLite", "checkdmarc", "sem dependências externas"],
+      link: "",
+      nota: "Repositório privado."
+    },
+    {
+      id: "sentinela-pc",
+      nome: "Sentinela PC",
+      area: "Sistemas · Segurança",
+      status: "piloto",
+      resumo: "Diagnóstico e manutenção do Windows para PC fraco ou antigo, sem placebo: tudo roda em simulação até você confirmar.",
+      sobre: "Feito para quem quer melhorar um computador sem gastar. A versão piloto cobre os programas que abrem com o Windows, o uso do disco e o que derruba o FPS nos jogos, na linha de comando e num app com interface.",
+      capa: ["> sentinela inicializacao", "> sentinela inicializacao desativar utweb", "    # SIMULA", "> sentinela ... --aplicar", "    # aplica, com backup", "> sentinela desfazer <backup> --aplicar"],
+      destaques: [
+        "Inicialização: lista e desativa o que abre junto com o Windows",
+        "Armazenamento: mostra onde está o espaço em disco, só leitura",
+        "Modo Jogo: aponta o que derruba o FPS, só leitura",
+        "Linha de comando e aplicativo com interface (WPF)"
+      ],
+      seguranca: [
+        "Nada muda sem --aplicar: tudo roda em simulação por padrão",
+        "Backup restaurável e linha no log de auditoria a cada alteração",
+        "Sem administrador por padrão; sem telemetria, nuvem ou IA na execução",
+        "Backups validados antes de restaurar: versão, tamanho e só as chaves permitidas"
+      ],
+      stack: ["C#", ".NET 10", "WPF", "xUnit", "licença MIT"],
+      link: "https://github.com/ArthurCoding/sentinela-releases",
+      linkRotulo: "Notas de versão",
+      nota: ""
+    },
+    {
+      id: "cirandinha",
+      nome: "Cirandinha",
+      area: "Automação · IA",
+      status: "desenvolvimento",
+      resumo: "Gerador de portfólios de creche: a educadora preenche as atividades e as fotos, e sai um documento Word no padrão ABNT.",
+      sobre: "Feito para uma coordenadora de creche que passava horas montando os relatórios das crianças. Roda no navegador do notebook, sem instalar nada.",
+      capa: ["portfolio-turma.docx", "  formatação ABNT", "  fotos da atividade", "  texto revisado pela educadora"],
+      destaques: [
+        "Exporta o portfólio em Word, já com a formatação ABNT",
+        "A IA lê as fotos da atividade e sugere o texto, que a educadora revisa",
+        "Fotos guardadas no próprio navegador (IndexedDB)",
+        "Login e sincronização na nuvem"
+      ],
+      seguranca: [
+        "Toda entrada da API é validada: tipos, tamanho máximo de 20 KB e métodos permitidos",
+        "Código de acesso exigido antes de usar a IA",
+        "Testes automáticos da API"
+      ],
+      stack: ["JavaScript", "Cloudflare Workers", "Workers AI", "Supabase", "IndexedDB"],
+      link: "",
+      nota: "Repositório privado. Publicação pendente."
+    },
+    {
+      id: "paula-gourmet",
+      nome: "Paula Gourmet",
+      area: "App Android",
+      status: "desenvolvimento",
+      resumo: "App Android para a atendente de uma confeitaria registrar encomendas no balcão, sem caderno de papel.",
+      sobre: "Caderno digital de pedidos para uma confeitaria de bolos caseiros: registra a encomenda em poucos toques e gera o comprovante para o cliente.",
+      capa: ["Encomenda", "  sabor ...... atalho de 1 toque", "  quando .... data e horário", "  como ...... balcão | entrega", "  pagamento . PIX · sinal 50%"],
+      destaques: [
+        "Registro rápido: sabor com atalhos de 1 toque, observações, data, horário, balcão ou entrega",
+        "Pagamento por PIX, dinheiro com troco, crédito, débito e sinal de 50%",
+        "Lucro diário das entregas: taxa cobrada menos o valor pago ao motoboy",
+        "Comprovante pronto para enviar ao cliente pelo WhatsApp"
+      ],
+      seguranca: [
+        "100% offline e sem login: os dados ficam só no aparelho da loja",
+        "Chave de assinatura e configurações locais fora do repositório",
+        "Cada mudança entra por pull request e só vai para a main depois de compilar e passar nos testes"
+      ],
+      stack: ["Kotlin", "Jetpack Compose", "Material 3", "Room (SQLite)", "MVVM"],
+      link: "",
+      nota: "Repositório privado."
+    },
+    {
+      id: "stockmaster",
+      nome: "StockMaster",
+      area: "Automação",
+      status: "concluido",
+      resumo: "Automação RPA em Python que faz login num sistema web e cadastra cerca de 290 produtos a partir de uma planilha.",
+      sobre: "O script simula um usuário: abre o navegador, faz login e registra os produtos de um CSV um a um, sem digitação manual. Feito a partir do Intensivão de Python da Hashtag Programação.",
+      capa: ["codigo,marca,tipo,categoria,preco,custo", "...", "~290 linhas", "", "$env:HASHTAG_SENHA=\"...\"", "python codigo.py"],
+      destaques: [
+        "Lê a planilha com Pandas",
+        "Preenche código, marca, tipo, categoria, preço, custo e observação de cada produto",
+        "Script auxiliar mostra a posição do mouse para recalibrar os cliques"
+      ],
+      seguranca: [
+        "E-mail e senha lidos de variáveis de ambiente: nada sensível no repositório",
+        "Limite conhecido: os cliques dependem da resolução da tela"
+      ],
+      stack: ["Python", "PyAutoGUI", "Pandas"],
+      link: "https://github.com/ArthurCoding/StockMaster",
+      linkRotulo: "Ver no GitHub",
+      nota: ""
+    }
+  ],
 
   experiencias: [
     {
@@ -45,11 +191,12 @@ window.PORTFOLIO = {
       cargo: "Estagiário de Infraestrutura e Segurança da Informação",
       inicio: "09/2026",
       fim: "atual",
+      ferramentas: ["Active Directory", "Google Workspace", "UniFi", "Sophos", "PowerShell"],
       atividades: [
-        "Suporte N1/N2 presencial e remoto (VNC, SSH) em Windows e Linux",
-        "Gestão de contas, grupos e permissões no Active Directory e Google Workspace",
+        "Suporte N1/N2 presencial e remoto (VNC, SSH) em Windows e Linux, com triagem no Service Desk",
+        "Contas, grupos e permissões no Active Directory e no Google Workspace",
         "Gestão de switches e access points pelo UniFi Console",
-        "Monitoramento de firewall Sophos e auditoria do AD com PingCastle e Purple Knight",
+        "Monitoramento do Sophos Firewall e do antivírus; auditoria do AD com PingCastle e Purple Knight",
         "Scripts em PowerShell, Python e Batch para diagnóstico de rede e chamados"
       ]
     },
@@ -58,18 +205,19 @@ window.PORTFOLIO = {
       cargo: "Estagiário de TI",
       inicio: "03/2026",
       fim: "09/2026",
+      ferramentas: ["GLPI", "Hardware", "Rede LAN"],
       atividades: [
-        "Manutenção preventiva e corretiva de hardware",
-        "Suporte técnico N1",
-        "Inventário de ativos padronizado no GLPI",
-        "Infraestrutura de laboratórios e rede LAN"
+        "Suporte técnico N1 e manutenção preventiva e corretiva de hardware",
+        "Padronização do inventário de ativos no GLPI",
+        "Apoio à infraestrutura dos laboratórios e da rede LAN"
       ]
     },
     {
       empresa: "GN CAR",
-      cargo: "Estagiário Administrativo e de Seguros",
+      cargo: "Estagiário Administrativo e de Seguros (apoio a TI)",
       inicio: "05/2025",
       fim: "03/2026",
+      ferramentas: ["Sistemas corporativos"],
       atividades: [
         "Operação de sistemas corporativos e tratamento de dados sensíveis",
         "Manutenção básica de estações de trabalho"
@@ -80,6 +228,7 @@ window.PORTFOLIO = {
       cargo: "Estagiário de Vendas e Administrativo",
       inicio: "02/2025",
       fim: "05/2025",
+      ferramentas: ["Scripts", "Chatbot"],
       atividades: [
         "Automação de processos com scripts e chatbot",
         "Gestão de inventário digital"
@@ -87,152 +236,20 @@ window.PORTFOLIO = {
     }
   ],
 
-  projetos: [
-    {
-      nome: "NetConfig Pro",
-      resumo: "Gerador de configuração para equipamentos de rede, com validação de segurança antes de exportar.",
-      status: "desenvolvimento",
-      link: "",   // link público quando existir (site, demo ou repositório)
-      slides: [
-        {
-          rotulo: "Problema",
-          titulo: "Configuração feita à mão gera erro e brecha",
-          texto: "Configurar roteador e firewall equipamento por equipamento abre espaço para VLAN errada, serviço inseguro esquecido ligado e senha padrão. O NetConfig Pro parte de um modelo, valida e só então gera o script.",
-          lista: []
-        },
-        {
-          rotulo: "Protótipo",
-          titulo: "O que já funciona",
-          texto: "Protótipo em uma página HTML com Tailwind.",
-          lista: [
-            "Escolha do fabricante: MikroTik RouterOS 7, VyOS ou FortiGate",
-            "Mapeamento de portas e VLANs",
-            "Sanity check da configuração antes de exportar",
-            "Exportação do script pronto"
-          ]
-        },
-        {
-          rotulo: "Segurança",
-          titulo: "Regras que o gerador segue",
-          texto: "",
-          lista: [
-            "A senha do admin nunca vai dentro do script",
-            "O usuário admin padrão nasce desabilitado",
-            "Sintaxe e limites de cada fabricante vêm da documentação oficial",
-            "MFA obrigatório para quem administra ou faz deploy"
-          ],
-          codigo: "/user disable admin\n/ip service disable telnet\n/ip service disable ftp\n/interface vlan add interface=bridge-lan name=vlan10-adm vlan-id=10",
-          notaCodigo: "Exemplo ilustrativo do formato de saída (RouterOS 7)."
-        },
-        {
-          rotulo: "Roadmap",
-          titulo: "Módulos",
-          texto: "",
-          lista: [],
-          modulos: [
-            { nome: "Designer de topologia e templates", status: "prototipo" },
-            { nome: "Motor de hardening com nota de 0 a 100", status: "planejado" },
-            { nome: "Auditor de infraestrutura", status: "planejado" },
-            { nome: "Telemetria e dashboard (Zabbix / Prometheus)", status: "planejado" },
-            { nome: "Deploy por SSH e API", status: "planejado" }
-          ]
-        },
-        {
-          rotulo: "Stack",
-          titulo: "Tecnologias",
-          texto: "",
-          lista: [],
-          stack: [
-            { grupo: "Protótipo", itens: ["HTML", "Tailwind CSS", "JavaScript"] },
-            { grupo: "Back-end planejado", itens: ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "JWT com RBAC"] },
-            { grupo: "Laboratório", itens: ["VyOS em VM"] }
-          ]
-        }
-      ]
-    },
-    {
-      nome: "StockMaster",
-      resumo: "Automação RPA em Python que faz login num sistema web e cadastra cerca de 290 produtos a partir de uma planilha, sem digitação manual.",
-      status: "concluido",
-      link: "https://github.com/ArthurCoding/StockMaster",
-      slides: [
-        {
-          rotulo: "O que faz",
-          titulo: "Cadastro em massa sem digitar",
-          texto: "O script simula um usuário: abre o navegador, faz login e registra, um a um, os produtos lidos de um CSV.",
-          lista: [
-            "Lê a planilha com Pandas",
-            "Preenche código, marca, tipo, categoria, preço, custo e observação",
-            "Envia o formulário de cada produto, cerca de 290 itens"
-          ]
-        },
-        {
-          rotulo: "Segurança",
-          titulo: "Senha fora do código",
-          texto: "E-mail e senha do sistema são lidos de variáveis de ambiente. Nada sensível fica no repositório.",
-          lista: [],
-          codigo: "$env:HASHTAG_EMAIL=\"seu_email\"\n$env:HASHTAG_SENHA=\"sua_senha\"\npython codigo.py",
-          notaCodigo: "Execução no PowerShell, como está no README."
-        },
-        {
-          rotulo: "Limites",
-          titulo: "O que eu sei que limita",
-          texto: "Os cliques usam coordenadas de tela, então dependem da resolução. O script auxiliar mostra a posição do mouse para recalibrar.",
-          lista: []
-        },
-        {
-          rotulo: "Stack",
-          titulo: "Tecnologias",
-          texto: "",
-          lista: [],
-          stack: [
-            { grupo: "Automação", itens: ["Python 3", "PyAutoGUI", "Pandas"] },
-            { grupo: "Origem", itens: ["Intensivão de Python · Hashtag Programação"] }
-          ]
-        }
-      ]
-    }
-  ],
-
-  /*
-    IA COMO FERRAMENTA — mostra uso com critério, não dependência.
-    Revise cada frase: só deixe o que for verdade na sua rotina.
-  */
-  ia: {
-    resumo: "Uso IA todos os dias para ganhar velocidade em pesquisa, documentação e automação. Quem define o problema, confere o resultado e decide o que vai para produção sou eu.",
-    fluxo: [
-      { etapa: "Defino o problema", quem: "eu", texto: "Escopo, ambiente, o que pode e o que não pode mudar." },
-      { etapa: "Acelero com IA", quem: "IA", texto: "Pesquisa, comparação de documentação e primeiro rascunho de script." },
-      { etapa: "Verifico", quem: "eu", texto: "Documentação oficial do fabricante e teste em laboratório antes de usar." },
-      { etapa: "Aplico e respondo", quem: "eu", texto: "Só aplico o que entendo linha por linha. A responsabilidade é minha." }
-    ],
-    uso: [
-      "Pesquisar e comparar documentação técnica",
-      "Rascunhar scripts de PowerShell e Python, que reviso e testo",
-      "Documentar procedimentos e organizar estudos",
-      "Estudar agentes de IA aplicados à automação de TI"
-    ],
-    naoDelego: [
-      "Mudança em produção sem revisão e teste",
-      "Credenciais, senhas e dados internos de empresa",
-      "Decisão de segurança: liberar acesso, abrir porta, mudar regra"
-    ],
-    formacao: ["Imersão Agentes de IA na Prática · Daxus", "Cybersegurança na Era da IA · EBAC"]
-  },
-
   formacao: [
-    { curso: "Engenharia de Software (bacharelado)", instituicao: "UniAteneu", periodo: "em andamento · previsão 12/2028" },
-    { curso: "Técnico em Redes de Computadores · 1.200 h", instituicao: "SESI SENAI", periodo: "concluído em 2023.2" }
+    { curso: "Engenharia de Software", tipo: "Bacharelado", instituicao: "UniAteneu", periodo: "em andamento · previsão 12/2028" },
+    { curso: "Redes de Computadores · 1.200 h", tipo: "Técnico", instituicao: "SESI SENAI", periodo: "concluído em 2023.2" }
   ],
 
   // tipo: "certificado" (com avaliação) ou "curso" (participação)
   certificacoes: [
-    { tipo: "certificado", nome: "Introdução à Cibersegurança", emissor: "Cisco Networking Academy" },
-    { tipo: "certificado", nome: "Introdução ao Pentest na Prática", emissor: "DESEC Security" },
-    { tipo: "curso", nome: "Imersão Agentes de IA na Prática", emissor: "Daxus" },
-    { tipo: "curso", nome: "Cybersegurança na Era da IA", emissor: "EBAC" },
-    { tipo: "curso", nome: "Hack to Learn", emissor: "Hacking Club" },
-    { tipo: "curso", nome: "Programação em Python", emissor: "Fundação Bradesco" }
+    { tipo: "certificado", nome: "Fundamentos de Redes", emissor: "Cisco Networking Academy", data: "11/2026" },
+    { tipo: "certificado", nome: "Introdução à Cibersegurança", emissor: "Cisco Networking Academy", data: "09/2024" },
+    { tipo: "certificado", nome: "Introdução ao Pentest na Prática", emissor: "DESEC Security", data: "" },
+    { tipo: "curso", nome: "Cibersegurança na Era da IA", emissor: "EBAC", data: "" },
+    { tipo: "curso", nome: "Imersão Agentes de IA na Prática", emissor: "Daxus", data: "" },
+    { tipo: "curso", nome: "Hack to Learn", emissor: "Hacking Club", data: "" },
+    { tipo: "curso", nome: "Programação em Python", emissor: "Fundação Bradesco", data: "" }
   ],
 
   /*
@@ -245,7 +262,7 @@ window.PORTFOLIO = {
       { id: "internet", nome: "Internet", sigla: "WAN", ferramentas: [], onde: [] },
       { id: "firewall", nome: "Firewall", sigla: "FW",
         ferramentas: ["Sophos Firewall", "VPN"],
-        onde: ["Monitoramento do Sophos Firewall no Sistema Jangadeiro"] },
+        onde: ["Monitoramento do Sophos Firewall no Sistema Jangadeiro", "Geradores de regras de firewall no NetConfig Pro"] },
       { id: "rede", nome: "Switches e APs", sigla: "LAN",
         ferramentas: ["UniFi Console", "VLAN", "TCP/IP", "DNS", "DHCP"],
         onde: [
@@ -266,28 +283,45 @@ window.PORTFOLIO = {
         ferramentas: ["Sophos Central", "EDR/XDR", "Suporte N1/N2", "GLPI"],
         onde: [
           "Controle de antivírus e suporte N1/N2 (Sistema Jangadeiro)",
-          "Manutenção de hardware e inventário no GLPI (UniAteneu)"
+          "Manutenção de hardware e inventário no GLPI (UniAteneu)",
+          "Diagnóstico de Windows no Sentinela PC"
         ] },
       { id: "automacao", nome: "Automação", sigla: "AUT",
         ferramentas: ["PowerShell", "Python", "Batch", "SQL", "Git"],
         onde: [
           "Scripts para diagnóstico de rede e chamados (Sistema Jangadeiro)",
-          "Automação de processos com scripts e chatbot (Felipe Carneiro Motors)"
+          "Automação de processos com scripts e chatbot (Felipe Carneiro Motors)",
+          "RPA de cadastro em massa no StockMaster"
         ] }
     ],
-    // [origem, destino, tracejado]
     links: [
       ["internet", "firewall"], ["firewall", "rede"], ["rede", "servidores"], ["rede", "estacoes"],
       ["servidores", "identidade"], ["automacao", "servidores", true], ["automacao", "estacoes", true]
     ]
   },
 
-  stack: [
-    { grupo: "Redes", itens: ["TCP/IP", "DNS", "DHCP", "VPN", "VLAN", "UniFi", "Switches e APs"] },
-    { grupo: "Segurança", itens: ["Sophos Firewall", "Sophos Central", "EDR/XDR", "PingCastle", "Purple Knight", "Análise de phishing"] },
-    { grupo: "Identidade e acesso", itens: ["Active Directory", "Group Policy", "Entra ID", "Google Workspace Admin"] },
-    { grupo: "Sistemas", itens: ["Windows Server", "Windows", "Linux (Ubuntu)", "SSH"] },
-    { grupo: "Automação", itens: ["PowerShell", "Python", "Batch", "SQL", "Git"] },
-    { grupo: "Suporte", itens: ["N1/N2", "Service Desk", "GLPI", "Suporte remoto"] }
-  ]
+  /*
+    IA COMO FERRAMENTA — uso com critério, não dependência.
+  */
+  ia: {
+    resumo: "Uso IA todos os dias para ganhar velocidade em pesquisa, documentação e automação. Quem define o problema, confere o resultado e decide o que vai para produção sou eu.",
+    fluxo: [
+      { etapa: "Defino o problema", quem: "eu", texto: "Escopo, ambiente, o que pode e o que não pode mudar." },
+      { etapa: "Acelero com IA", quem: "IA", texto: "Pesquisa, comparação de documentação e primeiro rascunho." },
+      { etapa: "Verifico", quem: "eu", texto: "Documentação oficial, testes automáticos e laboratório antes de usar." },
+      { etapa: "Aplico e respondo", quem: "eu", texto: "Só aplico o que entendo linha por linha. A responsabilidade é minha." }
+    ],
+    uso: [
+      "Pesquisar e comparar documentação técnica",
+      "Rascunhar scripts e código, que reviso e testo",
+      "Documentar procedimentos e organizar estudos",
+      "Dentro dos produtos, com revisão humana: no Cirandinha, a IA sugere o texto e a educadora decide"
+    ],
+    naoDelego: [
+      "Mudança em produção sem revisão e teste",
+      "Credenciais, senhas e dados internos de empresa",
+      "Decisão de segurança: liberar acesso, abrir porta, mudar regra"
+    ],
+    formacao: ["Imersão Agentes de IA na Prática · Daxus", "Cibersegurança na Era da IA · EBAC"]
+  }
 };

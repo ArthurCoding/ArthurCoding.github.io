@@ -5,85 +5,161 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arthur Saraiva</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Arthur Saraiva: infraestrutura, redes e segurança da informação em Fortaleza, CE.">
+<meta name="description" content="Arthur Saraiva: infraestrutura, redes e segurança da informação em Fortaleza, CE. Projetos, experiência e contato.">
+<link rel="canonical" href="https://arthurcoding.github.io/">
 <meta property="og:title" content="Arthur Saraiva · Infraestrutura, Redes e Segurança">
-<meta property="og:description" content="Experiência, projetos e certificações de Arthur Saraiva.">
+<meta property="og:description" content="Projetos, experiência e certificações de Arthur Saraiva, de Fortaleza, CE.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://arthurcoding.github.io/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://arthurcoding.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arthur Saraiva: Infraestrutura, Redes e Segurança">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c0d0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#inicio">arthur.saraiva</a>
+    <a class="brand" href="#inicio" aria-label="Início">
+      <span class="brand-mark" id="brand-mark" aria-hidden="true"></span>
+      <span class="brand-nome" id="brand-nome"></span>
+    </a>
     <nav class="nav" aria-label="Seções">
-      <a href="#sobre">Sobre</a>
-      <a href="#atuacao">Atuação</a>
-      <a href="#experiencia">Experiência</a>
       <a href="#projetos">Projetos</a>
-      <a href="#ia">IA</a>
-      <a href="#certificacoes">Certificações</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#atuacao">Atuação</a>
+      <a href="#formacao">Formação</a>
       <a href="#contato">Contato</a>
     </nav>
+    <a class="btn btn-cv" id="topo-cv" href="#" target="_blank" rel="noopener">
+      <span>Currículo</span><span class="ico-down" aria-hidden="true"></span>
+    </a>
     <button class="theme-btn" id="theme-btn" type="button" aria-label="Alternar tema claro e escuro">
       <span class="theme-ico" aria-hidden="true"></span>
     </button>
   </div>
 </header>
 
+<noscript>
+  <div class="wrap" style="padding-block:24px">
+    <p>Este site precisa de JavaScript para mostrar os projetos. Contato: arthursaraiva.cybersec@gmail.com ·
+      <a href="https://www.linkedin.com/in/arthur-saraiva-de-souza-4b6a0b280">LinkedIn</a> ·
+      <a href="https://github.com/ArthurCoding">GitHub</a> ·
+      <a href="curriculo-arthur-saraiva.pdf">Currículo (PDF)</a></p>
+  </div>
+</noscript>
+
 <main id="inicio">
-  <section class="hero wrap" aria-labelledby="hero-nome">
-    <p class="hero-local anim" id="hero-local"></p>
-    <h1 class="anim" id="hero-nome"></h1>
-    <ul class="headline" id="hero-headline"></ul>
-    <div class="hero-agora anim" id="hero-agora"></div>
-  </section>
 
-  <section class="sec wrap" id="sobre" aria-labelledby="t-sobre">
-    <h2 class="sec-label" id="t-sobre">Sobre</h2>
-    <div class="sec-body">
-      <div class="prose" id="sobre-texto"></div>
-      <div class="formacao" id="formacao"></div>
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="hero-titulo">
+    <div class="hero-texto">
+      <h1 id="hero-titulo" class="hero-titulo"></h1>
+      <p class="hero-local anim"><span class="pin" aria-hidden="true"></span><span id="hero-local"></span></p>
+      <p class="hero-frase anim" id="hero-frase"></p>
+      <div class="hero-ctas anim">
+        <a class="btn primary" href="#projetos">Ver projetos</a>
+        <a class="btn" id="hero-cv" href="#" target="_blank" rel="noopener"><span>Baixar currículo</span><span class="ico-down" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div class="hero-marca" aria-hidden="true">
+      <div class="orbita">
+        <span class="bolha b1"></span><span class="bolha b2"></span><span class="bolha b3"></span>
+        <div class="monograma" id="monograma"></div>
+      </div>
     </div>
   </section>
 
-  <section class="sec wrap" id="atuacao" aria-labelledby="t-atu">
-    <div class="sec-label-wrap">
-      <h2 class="sec-label" id="t-atu">Onde atuo</h2>
-      <p class="sec-hint">Clique em um equipamento da rede para ver as ferramentas e onde usei.</p>
+  <!-- FAIXA DE ÁREAS -->
+  <section class="faixa" aria-labelledby="faixa-titulo">
+    <div class="wrap faixa-inner">
+      <h2 class="faixa-titulo" id="faixa-titulo"></h2>
+      <div class="faixa-cards" id="faixa-cards"></div>
     </div>
-    <div class="sec-body" id="topo-wrap"></div>
   </section>
 
-  <section class="sec wrap" id="experiencia" aria-labelledby="t-exp">
-    <h2 class="sec-label" id="t-exp">Experiência</h2>
-    <div class="sec-body" id="exp"></div>
-  </section>
-
+  <!-- PROJETOS -->
   <section class="sec wrap" id="projetos" aria-labelledby="t-proj">
-    <h2 class="sec-label" id="t-proj">Projetos</h2>
-    <div class="sec-body" id="lista-projetos"></div>
+    <header class="sec-head">
+      <p class="eyebrow">O que estou construindo</p>
+      <h2 id="t-proj">Projetos</h2>
+    </header>
+    <div id="projetos-lista"></div>
   </section>
 
+  <!-- EXPERIÊNCIA -->
+  <section class="sec wrap" id="experiencia" aria-labelledby="t-exp">
+    <header class="sec-head">
+      <p class="eyebrow">Onde trabalhei</p>
+      <h2 id="t-exp">Experiência</h2>
+    </header>
+    <ol class="linha" id="linha-exp"></ol>
+  </section>
+
+  <!-- ONDE ATUO (mapa de rede) -->
+  <section class="sec wrap" id="atuacao" aria-labelledby="t-atu">
+    <header class="sec-head">
+      <p class="eyebrow">Clique num equipamento</p>
+      <h2 id="t-atu">Onde atuo na rede</h2>
+    </header>
+    <div class="topo-wrap" id="topo-wrap"></div>
+  </section>
+
+  <!-- IA -->
   <section class="sec wrap" id="ia" aria-labelledby="t-ia">
-    <h2 class="sec-label" id="t-ia">IA como ferramenta</h2>
-    <div class="sec-body" id="ia-body"></div>
+    <header class="sec-head">
+      <p class="eyebrow">Como trabalho</p>
+      <h2 id="t-ia">IA como ferramenta</h2>
+    </header>
+    <div class="ia-body" id="ia-body"></div>
   </section>
 
-  <section class="sec wrap" id="certificacoes" aria-labelledby="t-cert">
-    <h2 class="sec-label" id="t-cert">Certificações e cursos</h2>
-    <div class="sec-body" id="certs"></div>
+  <!-- FORMAÇÃO E CERTIFICAÇÕES -->
+  <section class="sec wrap" id="formacao" aria-labelledby="t-form">
+    <header class="sec-head">
+      <p class="eyebrow">O que estudei</p>
+      <h2 id="t-form">Formação</h2>
+    </header>
+    <div class="form-grid">
+      <ol class="linha linha-curta" id="linha-form"></ol>
+      <div class="certs">
+        <h3 class="certs-titulo">Certificações e cursos</h3>
+        <ul class="certs-lista" id="certs-lista"></ul>
+        <p class="cert-legenda">
+          <span><span class="sel cheio" aria-hidden="true"></span>Certificado: concluído com avaliação</span>
+          <span><span class="sel" aria-hidden="true"></span>Curso: participação</span>
+        </p>
+      </div>
+    </div>
   </section>
 
+  <!-- CONTATO -->
   <section class="sec wrap" id="contato" aria-labelledby="t-contato">
-    <h2 class="sec-label" id="t-contato">Contato</h2>
-    <div class="sec-body" id="contato-body"></div>
+    <header class="sec-head">
+      <p class="eyebrow">Vamos conversar</p>
+      <h2 id="t-contato">Contato</h2>
+    </header>
+    <div class="contato-grid">
+      <div class="prose" id="sobre-texto"></div>
+      <div class="contato" id="contato-lista"></div>
+    </div>
   </section>
 </main>
 
 <footer class="foot wrap" id="rodape"></footer>
+
+<!-- detalhe de projeto -->
+<dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-titulo">
+  <div class="detalhe-inner" id="detalhe-inner"></div>
+</dialog>
 
 <script src="data.js"></script>
 <script src="main.js"></script>
