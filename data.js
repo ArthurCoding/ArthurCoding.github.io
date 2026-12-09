@@ -182,6 +182,28 @@ window.PORTFOLIO = {
       link: "https://github.com/ArthurCoding/StockMaster",
       linkRotulo: "Ver no GitHub",
       nota: ""
+    },
+    {
+      id: "freelance",
+      nome: "Serviços freelance",
+      area: "Web · Segurança · Automação",
+      status: "concluido",
+      resumo: "Demonstrações dos serviços que ofereço como freelancer: landing page, checkup de segurança de site e automação em PowerShell.",
+      sobre: "Peças de portfólio com marcas e dados fictícios, feitas para mostrar a clientes o resultado de cada serviço antes de fechar o trabalho.",
+      capa: ["$ ls portfolio-freelance/", "  taipa-reformas.html", "  checkup-seguranca.html", "  inventario-exemplo.html", "  Inventario-Rapido.ps1"],
+      destaques: [
+        "Landing page de empresa de reformas com cena 3D (Three.js) e orçamento pelo WhatsApp",
+        "Relatório-modelo de checkup de segurança e LGPD, com achados por gravidade e plano de 30 dias",
+        "Script de inventário de PC Windows que só lê o sistema e gera CSV e relatório HTML com alertas"
+      ],
+      seguranca: [
+        "Checkup só com autorização por escrito do dono do site e sem teste ativo fora do escopo",
+        "Script somente leitura, com opção que anonimiza nome do computador, usuário e número de série"
+      ],
+      stack: ["HTML", "CSS", "JavaScript", "Three.js", "GSAP", "PowerShell"],
+      link: "https://arthurcoding.github.io/portfolio-freelance/",
+      linkRotulo: "Ver demonstrações",
+      nota: "Marcas, contatos e números fictícios."
     }
   ],
 
